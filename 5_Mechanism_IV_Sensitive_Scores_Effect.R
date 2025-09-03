@@ -1,0 +1,82 @@
+m1 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length| week_str, cluster = ~week_str, data = sub_1)
+
+m2 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day|week_str, cluster = ~week_str, data = sub_1)
+
+m3 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL |week_str, cluster = ~week_str, data = sub_1)
+
+m4 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions |week_str, cluster = ~week_str, data = sub_1)
+
+
+m5 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions + percent+date+money|week_str, cluster = ~week_str, data = sub_1)
+
+m6 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions + percent+date+money+ news  |week_str, cluster = ~week_str, data = sub_1)
+
+
+m7 <- feols(
+  log(retweet) ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions + percent+date+money+ news + competitor_name + supporter_name + religion + unemployment + income_tax + middle_class + state_name +
+    immigration_boarder + abortion + LGBTQ + international_relation + domestic_crime + inflation_live_exp + democracy +  pluralist_values + disagreement + republican +democratic + health_exp + public_assist|week_str, cluster = ~week_str, data = sub_1)
+
+
+library(modelsummary)
+modelsummary(
+  list(
+    "Baseline" = m1,
+    "Model 2:+ Candidate" = m2,
+    "Model 3: + Video" = m3, 
+    "Model 4: + Image" =m4,
+    "Model 5: + URL" = m5,
+    "Model 6: + News" = m6,
+    "Model 7: + Mentions" = m7 
+  ),
+  stars = TRUE,
+  fmt = 3,
+  output = "regression_results.tex"
+)
+
+
+m1 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length| week_str, cluster = ~week_str, data = sub_1)
+
+m2 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day|week_str, cluster = ~week_str, data = sub_1)
+
+m3 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL |week_str, cluster = ~week_str, data = sub_1)
+
+m4 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions |week_str, cluster = ~week_str, data = sub_1)
+
+
+m5 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions + percent+date+money|week_str, cluster = ~week_str, data = sub_1)
+
+m6 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions + percent+date+money+ news  |week_str, cluster = ~week_str, data = sub_1)
+
+
+m7 <- feols(
+  log_like ~ misinformation_general3*sentiment_scores + candidate + length+ time_of_day + video + image+ URL + impression  + quoted+ Mentions + percent+date+money+ news + competitor_name + supporter_name + religion + unemployment + income_tax + middle_class + state_name +
+    immigration_boarder + abortion + LGBTQ + international_relation + domestic_crime + inflation_live_exp + democracy +  pluralist_values + disagreement + republican +democratic + health_exp + public_assist|week_str, cluster = ~week_str, data = sub_1)
+
+
+library(modelsummary)
+modelsummary(
+  list(
+    "Baseline" = m1,
+    "Model 2:+ Candidate" = m2,
+    "Model 3: + Video" = m3, 
+    "Model 4: + Image" =m4,
+    "Model 5: + URL" = m5,
+    "Model 6: + News" = m6,
+    "Model 7: + Mentions" = m7 
+  ),
+  stars = TRUE,
+  fmt = 3,
+  output = "regression_results.tex"
+)
